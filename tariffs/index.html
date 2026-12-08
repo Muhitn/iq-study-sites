@@ -350,6 +350,23 @@ input,select{font-size:16px} input[type=range]{width:100%;accent-color:#2747E8}
 })();
 
 
+
+function fmtPhone(v) {
+  var d = (v || '').replace(/\D/g, ''), rest;
+  if (/^\s*\+?7/.test(v || '')) rest = d.slice(1);
+  else if (d.length === 11 && /^[78]/.test(d)) rest = d.slice(1);
+  else rest = d;
+  rest = rest.replace(/^8/, "").slice(0, 10);
+  var o = '+7 ';
+  if (rest.length) o += '(' + rest.slice(0, 3);
+  if (rest.length > 3) o += ') ' + rest.slice(3, 6);
+  if (rest.length > 6) o += '-' + rest.slice(6, 8);
+  if (rest.length > 8) o += '-' + rest.slice(8, 10);
+  return o;
+}
+document.addEventListener('input', function (e) { var t = e.target; if (t && t.type === 'tel') t.value = fmtPhone(t.value); }, true);
+document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.type === 'tel' && !t.value) t.value = '+7 '; }, true);
+document.addEventListener('focusout', function (e) { var t = e.target; if (t && t.type === 'tel' && t.value.trim() === '+7') t.value = ''; }, true);
 function sendLead(data) {
   var C = window.SITE_CONFIG || {};
   var p = new URLSearchParams(location.search);
@@ -359,7 +376,7 @@ function sendLead(data) {
   fetch(C.ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }).catch(function () {});
 }
 function alertPhone() {
-  document.querySelectorAll('input[type=tel]').forEach(function (i) { if ((i.value || '').replace(/\D/g, '').length < 10) { i.style.borderColor = '#E5484D'; i.focus(); setTimeout(function () { i.style.borderColor = ''; }, 2500); } });
+  document.querySelectorAll('input[type=tel]').forEach(function (i) { if ((i.value || '').replace(/\D/g, '').length < 11) { i.style.borderColor = '#E5484D'; i.focus(); setTimeout(function () { i.style.borderColor = ''; }, 2500); } });
 }
 function applyWhatsApp() {
   var C = window.SITE_CONFIG || {};
@@ -390,7 +407,7 @@ renderVals() {
   const mk = (vals, cur, key, unit) => vals.map((v) => ({ label: v + unit, on: v === cur, off: v !== cur, pick: () => this.setState({ [key]: v }) }));
   const neg = (n) => '− ' + f(n) + ' ₸';
   return {
-    sent: s.sent, onLead: (e) => { const f = e.target.closest('form'); const v = (sel) => { const el = f && f.querySelector(sel); return el ? el.value : ''; }; const ph = v('input[type=tel]'); if (ph.replace(/\D/g, '').length < 10) { alertPhone(); return; } sendLead({ type: 'tariff', name: v('input[type=text]'), phone: ph, tariff: v('select') }); f.reset(); this.setState({ sent: true }); },
+    sent: s.sent, onLead: (e) => { const f = e.target.closest('form'); const v = (sel) => { const el = f && f.querySelector(sel); return el ? el.value : ''; }; const ph = v('input[type=tel]'); if (ph.replace(/\D/g, '').length < 11) { alertPhone(); return; } sendLead({ type: 'tariff', name: v('input[type=text]'), phone: ph, tariff: v('select') }); f.reset(); this.setState({ sent: true }); },
     budget: budget, check: s.check, kids: kids, kMin: t.kMin, kMax: t.kMax, tierCostTxt: mln(t.cost),
     roomsTxt: t.rooms, secTxt: t.sec + ' секция', capTxt: t.kMin + '–' + t.kMax + ' бала', launchTxt: t.launch,
     tierChips: [1, 2, 3].map((k) => ({ label: T[k].label, on: k === s.tier, off: k !== s.tier, pick: () => this.setState({ tier: k, budget: T[k].cost, kids: T[k].kMin }) })),
