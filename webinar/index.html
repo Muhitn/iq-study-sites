@@ -25,7 +25,7 @@ input[type=range]{width:100%;accent-color:#2747E8;height:28px;margin:0;cursor:po
 html{scroll-behavior:smooth} body{background:#FFFFFF} *{box-sizing:border-box} img{max-width:100%}
 input,select{font-size:16px} input[type=range]{width:100%;accent-color:#2747E8}
 </style>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <!-- Сюда можно вставить пиксель Meta / TikTok / Google -->
 </head>
 <body>
@@ -193,7 +193,7 @@ function sendLead(data) {
   data.page = location.pathname; data.utm_source = p.get('utm_source') || ''; data.utm_campaign = p.get('utm_campaign') || ''; data.utm_content = p.get('utm_content') || '';
   if (window.fbq) try { fbq('track', 'Lead'); } catch (e) {}
   if (!C.ENDPOINT) { console.warn('SITE_CONFIG.ENDPOINT is empty: lead not saved', data); return; }
-  fetch(C.ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }).catch(function () {});
+  fetch(C.ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }).catch(function () {});
 }
 function alertPhone() {
   document.querySelectorAll('input[type=tel]').forEach(function (i) { if ((i.value || '').replace(/\D/g, '').length < 11) { i.style.borderColor = '#E5484D'; i.focus(); setTimeout(function () { i.style.borderColor = ''; }, 2500); } });

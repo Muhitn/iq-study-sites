@@ -5,5 +5,5 @@ window.SITE_CONFIG = {
   // Ссылка WhatsApp для кнопок тарифов, например https://wa.me/77011234567
   WHATSAPP: '',
   // Куда вести человека после регистрации на вебинар (например, ссылка на WhatsApp-группу). Пусто: остаётся на странице.
-  AFTER_REG_URL: ''
+  AFTER_REG_URL: 'https://chat.whatsapp.com/JvHWCyNMGamBxjE5vlkeqO'
 };
