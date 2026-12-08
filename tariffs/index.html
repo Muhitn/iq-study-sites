@@ -273,11 +273,13 @@ input,select{font-size:16px} input[type=range]{width:100%;accent-color:#2747E8}
     return { frag: frag, nodes: nodes, update: function (s) { for (var i = 0; i < ups.length; i++) ups[i](s); } };
   }
   function block(el) {
-    var anchor = document.createComment(el.tagName.toLowerCase()), tpl = document.createDocumentFragment();
+    var start = document.createComment(el.tagName.toLowerCase()), anchor = document.createComment('/' + el.tagName.toLowerCase()), tpl = document.createDocumentFragment();
     while (el.firstChild) tpl.appendChild(el.firstChild);
+    el.parentNode.insertBefore(start, el);
     el.parentNode.replaceChild(anchor, el);
-    return { anchor: anchor, tpl: tpl };
+    return { start: start, anchor: anchor, tpl: tpl };
   }
+  function clear(b) { var n = b.start.nextSibling; while (n && n !== b.anchor) { var nx = n.nextSibling; n.parentNode.removeChild(n); n = nx; } }
   function makeIf(el) {
     var expr = el.getAttribute('value'), b = block(el), inst = null;
     return function (sc) {
@@ -285,18 +287,18 @@ input,select{font-size:16px} input[type=range]{width:100%;accent-color:#2747E8}
       if (v) {
         if (!inst) { inst = instantiate(b.tpl, sc); inst.update(sc); b.anchor.parentNode.insertBefore(inst.frag, b.anchor); }
         else inst.update(sc);
-      } else if (inst) { inst.nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); }); inst = null; }
+      } else if (inst) { clear(b); inst = null; }
     };
   }
   function makeFor(el) {
-    var expr = el.getAttribute('list'), as = el.getAttribute('as') || 'item', b = block(el), live = [];
+    var expr = el.getAttribute('list'), as = el.getAttribute('as') || 'item', b = block(el);
     return function (sc) {
-      live.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); }); live = [];
+      clear(b);
       var list = interp(expr, sc) || [];
       for (var i = 0; i < list.length; i++) {
         var vars = {}; vars[as] = list[i];
         var s2 = { vars: vars, parent: sc }, inst = instantiate(b.tpl, s2); inst.update(s2);
-        live = live.concat(inst.nodes); b.anchor.parentNode.insertBefore(inst.frag, b.anchor);
+        b.anchor.parentNode.insertBefore(inst.frag, b.anchor);
       }
     };
   }
