@@ -11,9 +11,9 @@
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(39,71,232,.06) 1px,transparent 1px) 0 0/22px 22px}
 main{max-width:480px;margin:0 auto}
 h1,h2,.mont{font-family:Montserrat,Inter,sans-serif}
-.top{position:sticky;top:0;z-index:20;background:#0A1630;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.top{position:fixed;left:0;right:0;transform:translateY(-100%);transition:transform .25s;top:0;z-index:20;background:#0A1630;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
 .top .live{display:flex;align-items:center;gap:7px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF4D4D;animation:p 1.4s infinite}
-.top .tcd{opacity:0;transition:opacity .3s}.scrolled .top .tcd{opacity:1}.top [data-cd]{font-variant-numeric:tabular-nums;background:#FF8A3D;color:#fff;border-radius:6px;padding:3px 7px}
+.scrolled .top{transform:none}.top [data-cd]{font-variant-numeric:tabular-nums;background:#FF8A3D;color:#fff;border-radius:6px;padding:3px 7px}
 @keyframes p{50%{opacity:.35}}
 .hero{padding:12px 16px 6px;display:flex;flex-direction:column;gap:10px}
 .logo{font-family:Montserrat;font-weight:800;font-size:17px}.logo span{color:#2747E8}
@@ -51,6 +51,32 @@ ul.l li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px 
 .sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 35%);z-index:30;transform:translateY(120%);transition:transform .25s}.sticky.on{transform:none}
 .sticky .btn{max-width:452px;margin:0 auto;min-height:58px}
 .src{font-size:11px;color:#8A93AD}
+.hero2{background:#F1F2F5;padding:12px 16px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative}
+.hero2:before{content:"";position:absolute;width:520px;height:520px;right:-260px;top:120px;border-radius:50%;border:60px solid rgba(255,255,255,.55)}
+.h2top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #E1E4EC;border-radius:10px;padding:7px 12px;font-size:13.5px;color:#0A1630}.pill .dot{background:#FF3B3B}.sep{width:1px;height:14px;background:#D5D9E3}
+.lg{font-family:Montserrat;font-weight:800;font-size:15px;color:#9AA1B2;letter-spacing:.02em}.lg b{font-weight:700;margin-left:2px}
+.h1u{font-family:Montserrat;font-weight:800;font-size:19.5px;line-height:1.2;text-transform:uppercase;margin:4px 0 0;letter-spacing:-.01em;position:relative}.h1u em{font-style:normal;color:#2747E8}
+.stage{position:relative;height:clamp(250px,calc(100svh - 400px),320px);margin:0 -16px}
+.bld{position:absolute;left:-26px;top:160px;width:260px;max-width:none;height:auto;z-index:1}
+.erm{position:absolute;left:40%;top:-8px;height:calc(100% + 120px);width:auto;max-width:none;z-index:3;filter:drop-shadow(-6px 10px 18px rgba(10,22,48,.18))}
+.info{position:absolute;left:22px;top:0;width:205px;background:#fff;border-radius:18px;padding:11px 12px 12px;box-shadow:0 10px 30px rgba(10,22,48,.10);display:flex;flex-direction:column;gap:2px;z-index:2}
+.bill{position:absolute;width:40px;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(10,22,48,.18));animation:fly 5s ease-in-out infinite}
+.bill.b1{left:47%;top:14px;transform:rotate(24deg) skewX(-22deg) scaleY(.8);opacity:.85;filter:blur(.4px) drop-shadow(0 4px 5px rgba(10,22,48,.15))}
+.bill.b2{right:6px;top:34%;width:46px;transform:rotate(-16deg) skewX(12deg);animation-delay:-1.7s}
+.bill.b3{right:22%;top:62%;width:30px;transform:rotate(-28deg) skewX(10deg);opacity:.75;filter:blur(.6px);animation-delay:-3.1s}
+@keyframes fly{0%,100%{translate:0 0}50%{translate:4px -9px}}
+.it1{font-size:12px;color:#5E6A8A;line-height:1.3}.it2{font-family:Montserrat;font-weight:700;font-size:13px;line-height:1.3}
+.ip{margin-top:5px;align-self:flex-start;border:1.5px solid #2747E8;border-radius:9px;padding:3px 8px;font-size:12px;color:#0A1630;display:flex;gap:6px;align-items:center;white-space:nowrap}.ip b{color:#2747E8;font-family:Montserrat}
+.fwrap{position:relative;z-index:5;margin-top:-8px}
+.reg2{padding:16px 14px 12px;border-radius:22px;box-shadow:0 14px 34px rgba(10,22,48,.14)}
+.ft2{font-family:Montserrat;font-weight:700;font-size:17px;text-align:center}
+.cdl{text-align:center;font-size:13px;color:#5E6A8A}.cdl b{font-family:Montserrat;color:#F05A00;font-variant-numeric:tabular-nums}
+.inp{display:flex;align-items:center;gap:8px;background:#F1F2F5;border:1px solid #DDE1EA;border-radius:14px;padding:0 12px}.inp input{border:0;background:transparent;height:54px;padding:0;font-size:18px}.flag{font-size:22px}
+.btn2{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:14px;background:linear-gradient(135deg,#3D6BFF,#2747E8);color:#fff;font-family:Inter;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 10px 22px rgba(39,71,232,.35);position:relative;animation:pulse 2.4s infinite}
+.cbub{background:#fff;color:#2747E8;border-radius:999px;font-size:12px;padding:3px 8px;margin-left:4px}
+.cnote{display:block;margin-top:2px;font-weight:600;color:#1F8A5B}
+
 </style>
 <script src="config.js?v=4"></script>
 <!-- Meta Pixel Code -->
@@ -74,16 +100,21 @@ src="https://www.facebook.com/tr?id=1596837992393819&ev=PageView&noscript=1"
 </head><body>
 <div class="top"><span class="live"><i class="dot"></i>ТЕГІН ВЕБИНАР · <span data-day>БҮГІН</span> 21:00</span><span class="tcd" data-cd>--:--:--</span></div>
 <main>
-<div class="hero">
-<div class="logo">IQ <span>STUDY</span></div>
-<h1>2027 жылы білім беру саласында <em>айына тұрақты <span style="white-space:nowrap">5–10 млн ₸</span></em> табыс әкелетін бизнес-модельді меңгеріңіз</h1>
-<div class="by"><b style="color:#0A1630">Ермек Серікұлы</b>, IQ Study негізін қалаушы: 75 м²-ден 3000 м²-ге, 6 филиалға жеткен модельмен бөлісемін</div>
-<div class="card"><img src="img/ermek.webp" alt="Ермек Серікұлы" width="420" height="697" fetchpriority="high">
-<div class="chip l"><b>2 250+</b>оқушы</div><div class="chip r"><b>7 жыл</b>нарықта</div><div class="cdp"><span>Вебинардың басталуына қалды:</span><b data-cd>--:--:--</b></div></div>
-<div id="reg"><form class="reg" onsubmit="return reg(this)" novalidate>
-<input type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7__) ___-__-__" aria-label="WhatsApp нөміріңіз">
-<button type="submit" class="btn"><span class="bl"><span class="b1">Тегін тіркелу</span><span class="b2"><i class="dot"></i>Бүгін <b class="cnt">…</b> адам тіркелді</span></span><span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F05A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-<div class="note">🔒 Эфир сілтемесін WhatsApp-қа жібереміз. Спам жоқ.</div>
+<div class="hero2">
+<div class="h2top"><span class="pill"><i class="dot"></i>тегін сабақ<span class="sep"></span><span data-day2>бүгін</span> 21:00-де</span><span class="lg">IQ<b>STUDY</b></span></div>
+<h1 class="h1u">2027 жылы білім беру саласында <em>айына тұрақты <span style="white-space:nowrap">5–10 млн ₸</span> табыс</em> әкелетін бизнес-модельді меңгеріңіз</h1>
+<div class="stage">
+<img class="bld" src="img/building-cut.webp" alt="IQ Study ғимараты" width="800" height="497">
+<img class="erm" src="img/ermek-chest.webp" alt="Ермек Серікұлы" width="478" height="654" fetchpriority="high">
+<div class="info"><div class="it1">Ермек Серікұлы,<br>IQ Study негізін қалаушы:</div><div class="it2">75 м²-ден 3000 м²-ге,<br>6 филиалға жеткен</div><div class="it1">модельмен бөлісемін</div>
+<div class="ip"><span>👥</span><b>2 250+</b> оқушы</div><div class="ip"><span>📅</span><b>7 жыл</b> нарықта</div></div>
+</div>
+<div id="reg" class="fwrap"><form class="reg reg2" onsubmit="return reg(this)" novalidate>
+<div class="ft2">Қатысу үшін нөміріңізді жазыңыз</div>
+<div class="cdl">Эфир басталуына: <b data-cd>--:--:--</b></div>
+<div class="inp"><span class="flag">🇰🇿</span><input type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7__) ___-__-__" aria-label="WhatsApp нөміріңіз"></div>
+<button type="submit" class="btn2"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp-қа өту</span><span class="cbub">+<b class="cnt">…</b></span></button>
+<div class="note">🔒 Эфир сілтемесін WhatsApp-қа жібереміз. Спам жоқ. <span class="cnote">Бүгін <b class="cnt">…</b> адам тіркелді</span></div>
 <div class="ok">Рақмет! Қазір WhatsApp-қа өтесіз…</div>
 </form></div>
 <div class="gift"><span style="font-size:20px">💻</span><span>Бизнесін бастайтын 10 адамға ноутбук сыйлаймын</span></div>
