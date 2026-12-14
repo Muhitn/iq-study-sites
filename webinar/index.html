@@ -78,7 +78,7 @@ ul.l li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px 
 .cnote{display:block;margin-top:2px;font-weight:600;color:#1F8A5B}
 
 </style>
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -170,6 +170,8 @@ function applyWhatsApp() {
   document.querySelectorAll('[data-wa]').forEach(function (a) { a.setAttribute('href', C.WHATSAPP); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); });
 }
 
+function trackVisit(){var C=window.SITE_CONFIG||{};if(!C.ENDPOINT||!C.TRACK_VISITS)return;try{var k='iq_vid',v=localStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem(k,v)}var p=new URLSearchParams(location.search);fetch(C.ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'visit',vid:v,device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'Телефон':'Компьютер',utm_source:p.get('utm_source')||'',utm_campaign:p.get('utm_campaign')||'',utm_content:p.get('utm_content')||'',ref:document.referrer||''})}).catch(function(){})}catch(e){}}
+trackVisit();
 var CNT=350;
 function setCnt(){document.querySelectorAll('.cnt').forEach(function(e){e.textContent=CNT})}
 (function(){var C=window.SITE_CONFIG||{};setCnt();})();
